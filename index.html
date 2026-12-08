@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Howard — Logo Moment</title>
+<style>
+  /* ============ LOOK ============ */
+  :root {
+    --bg: transparent;          /* transparent so your Flex background shows through; or set e.g. #F0EEE6 */
+    --logo-color: #141413;      /* only applies if your pasted SVGs use fill="currentColor" */
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  #stage { position: relative; width: 100%; height: 100%; color: var(--logo-color); }
+
+  #logo { position: absolute; will-change: left, top, width, height; }
+  .slot { position: absolute; inset: 0; }
+  .slot > svg, .slot > img { display: block; width: 100%; height: 100%; }
+  #wordmark { will-change: clip-path, opacity; }
+  #mark { inset: auto; top: 50%; opacity: 0; transform: translateY(-50%); }
+
+  /* Placeholder boxes so you can preview before pasting the real SVGs */
+  .slot:empty { border: 2px dashed #c96442; border-radius: 6px; font: 600 12px/1 system-ui, sans-serif;
+                color: #c96442; display: flex; align-items: center; justify-content: center; }
+  #wordmark:empty::after { content: "paste wordmark SVG"; }
+  #mark:empty::after { content: "A\\ SVG"; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="logo">
+    <!-- 1) Paste the official FULL WORDMARK <svg>…</svg> between the tags below (no spaces/line breaks if leaving empty). -->
+    <div class="slot" id="wordmark"></div>
+    <!-- 2) Paste the official A\ SYMBOL <svg>…</svg> between the tags below. -->
+    <div class="slot" id="mark"></div>
+  </div>
+</div>
+
+<script>
+/* ============ SETTINGS — tweak these ============ */
+const C = {
+  // When to play:
+  //   'scroll' = first scroll/swipe over the frame, OR when the frame starts leaving view (closest to "on scroll")
+  //   'inview' = when the frame is mostly visible
+  //   'auto'   = after `delay` ms on load
+  trigger: 'scroll',
+  delay: 500,              // ms (used by 'auto' and as a small pause for 'inview')
+  duration: 1800,          // ms for the whole move
+  replay: false,           // replay when the frame leaves and comes back
+
+  start: { x: 0.75, y: 0.50, width: 0.30 }, // center x/y as fraction of frame; wordmark width as fraction of frame width
+  end:   { x: 0.50, top: 40, height: 44 },  // end center x (fraction), top offset (px), final logo height (px)
+
+  clipTo: 0.12,            // fraction of the wordmark width that the leading "A" occupies — tune so the clip stops right after it
+  markScale: 1.0,          // A\ symbol height relative to wordmark letter height at the hand-off
+};
+
+/* ============ ENGINE ============ */
+const stage = document.getElementById('stage');
+const logo = document.getElementById('logo');
+const wm = document.getElementById('wordmark');
+const mk = document.getElementById('mark');
+
+function aspectOf(slot, fallback) {
+  const svg = slot.querySelector('svg');
+  if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) {
+    const vb = svg.viewBox.baseVal; return vb.width / vb.height;
+  }
+  const img = slot.querySelector('img');
+  if (img && img.naturalWidth) return img.naturalWidth / img.naturalHeight;
+  return fallback;
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+let progress = 0;
+function render(p) {
+  progress = p;
+  const fw = stage.clientWidth, fh = stage.clientHeight;
+  const wA = aspectOf(wm, 6.5), mA = aspectOf(mk, 1.4);
+  const e = ease(p);
+
+  const h0 = (C.start.width * fw) / wA, h1 = C.end.height;
+  const h = lerp(h0, h1, e), W = h * wA;
+
+  // the wordmark collapses from the right toward its leading "A"
+  const f = lerp(1, C.clipTo, ease(seg(p, 0.15, 0.75)));
+  const cx = lerp(C.start.x * fw, C.end.x * fw, e);
+  const cy = lerp(C.start.y * fh, C.end.top + h1 / 2, e);
+
+  logo.style.left = (cx - (W * f) / 2) + 'px';
+  logo.style.top = (cy - h / 2) + 'px';
+  logo.style.width = W + 'px';
+  logo.style.height = h + 'px';
+
+  wm.style.clipPath = `inset(0 ${(1 - f) * 100}% 0 0)`;
+  const swap = ease(seg(p, 0.68, 0.9));
+  wm.style.opacity = 1 - swap;
+
+  const mh = h * C.markScale, mw = mh * mA;
+  mk.style.height = mh + 'px';
+  mk.style.width = mw + 'px';
+  mk.style.left = ((W * f) / 2 - mw / 2) + 'px';
+  mk.style.opacity = swap;
+}
+
+let raf = null, playing = false, done = false;
+function play() {
+  if (playing || done) return;
+  playing = true;
+  const t0 = performance.now();
+  const from = progress;
+  const step = now => {
+    const t = clamp((now - t0) / C.duration);
+    render(lerp(from, 1, t));
+    if (t < 1) raf = requestAnimationFrame(step);
+    else { playing = false; done = true; }
+  };
+  raf = requestAnimationFrame(step);
+}
+function reset() { cancelAnimationFrame(raf); playing = false; done = false; render(0); }
+
+// Respect reduced-motion: show the end state
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+render(0);
+window.addEventListener('resize', () => render(progress));
+// re-measure once pasted <img> logos load
+document.querySelectorAll('.slot img').forEach(i => i.addEventListener('load', () => render(progress)));
+
+if (reduce) {
+  render(1); done = true;
+} else if (C.trigger === 'auto') {
+  setTimeout(play, C.delay);
+} else {
+  if (C.trigger === 'scroll') {
+    ['wheel', 'touchmove', 'keydown'].forEach(ev =>
+      window.addEventListener(ev, play, { passive: true, once: true }));
+  }
+  // Works inside an embed frame: reports how much of the frame is visible on the page
+  let seenFull = false;
+  const io = new IntersectionObserver(([entry]) => {
+    const r = entry.intersectionRatio;
+    if (r >= 0.97) seenFull = true;
+    if (C.trigger === 'inview' && r >= 0.6) setTimeout(play, C.delay);
+    // frame was fully on screen and is now starting to scroll away → play
+    if (C.trigger === 'scroll' && seenFull && r > 0 && r < 0.97) play();
+    if (C.replay && r === 0) reset();
+  }, { threshold: [0, 0.6, 0.97, 1] });
+  io.observe(document.documentElement);
+}
+</script>
+</body>
+</html>
