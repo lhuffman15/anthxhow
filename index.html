@@ -4,154 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Howard — Logo Moment</title>
+<!--
+  ONE FILE, TWO EMBEDS
+  • Hero embed   → .../anthxhow/        full width, at the very TOP of the page, ~1 screen tall (≈700px). NOT pinned.
+  • Pinned embed → .../anthxhow/?pin    small frame (≈200 × 120px), pinned, horizontally centered at the top.
+  The hero tells the pinned frame when to show the A\ (they talk through the browser because both come from the same site).
+-->
 <style>
-  /* ============ LOOK ============ */
-  :root {
-    --bg: transparent;          /* transparent so your Flex background shows through; or set e.g. #F0EEE6 */
-    --logo-color: #141413;      /* only applies if your pasted SVGs use fill="currentColor" */
-  }
+  :root { --bg: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
-  #stage { position: relative; width: 100%; height: 100%; color: var(--logo-color); }
-
-  #logo { position: absolute; will-change: left, top, width, height; }
+  #stage { position: relative; width: 100%; height: 100%; }
+  #logo { position: absolute; }
   .slot { position: absolute; inset: 0; }
-  .slot > svg, .slot > img { display: block; width: 100%; height: 100%; }
-  #wordmark { will-change: clip-path, opacity; }
-  #mark { inset: auto; top: 50%; opacity: 0; transform: translateY(-50%); }
-
-  /* Placeholder boxes so you can preview before pasting the real SVGs */
-  .slot:empty { border: 2px dashed #c96442; border-radius: 6px; font: 600 12px/1 system-ui, sans-serif;
-                color: #c96442; display: flex; align-items: center; justify-content: center; }
-  #wordmark:empty::after { content: "paste wordmark SVG"; }
-  #mark:empty::after { content: "A\\ SVG"; }
+  .slot > svg { display: block; width: 100%; height: 100%; }
+  #mark { inset: auto; top: 50%; left: 0; opacity: 0; transform: translateY(-50%); }
+  /* pinned-frame mode */
+  body.pin #wordmark { display: none; }
+  body.pin #logo { opacity: 0; transition: opacity .12s linear; }
+  body.pin.show #logo { opacity: 1; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="logo">
-    <!-- 1) Paste the official FULL WORDMARK <svg>…</svg> between the tags below (no spaces/line breaks if leaving empty). -->
     <div class="slot" id="wordmark"><svg xmlns="http://www.w3.org/2000/svg" width="1024.2" height="115" viewBox="0 0 1024.2 115"><defs><style>.a{fill:#1f1f1e;}</style></defs><path class="a" d="M250.649,23.3494h37.328V113.094h23.825V23.3494H349.13V1.9061H250.649Z"/><path class="a" d="M208.557,79.7376,158.522,1.9061H131.519V113.094h23.032V35.2624l50.035,77.8316h27.002V1.9061H208.557Z"/><path class="a" d="M444.434,46.2224H392.017V1.9061H368.191V113.094h23.826V67.6657h52.417V113.094H468.26V1.9061H444.434Z"/><path class="a" d="M44.3163,1.9061,0,113.094H24.779l9.0634-23.3495H80.2061L89.268,113.094h24.779L69.7307,1.9061ZM41.8575,69.0953l15.166-39.0746L72.19,69.0953Z"/><path class="a" d="M665.698,0c-32.086,0-54.8,23.826-54.8,57.6588,0,33.5152,22.714,57.3412,54.8,57.3412,31.926,0,54.482-23.826,54.482-57.3412C720.18,23.826,697.624,0,665.698,0Zm0,92.7624c-18.744,0-30.18-13.3425-30.18-35.1036,0-22.0787,11.436-35.4212,30.18-35.4212,18.584,0,29.861,13.3425,29.861,35.4212C695.559,79.42,684.282,92.7624,665.698,92.7624Z"/><path class="a" d="M998.785,75.7666c-4.13,10.8011-12.39,16.9958-23.668,16.9958-18.743,0-30.179-13.3425-30.179-35.1036,0-22.0787,11.436-35.4212,30.179-35.4212,11.278,0,19.538,6.1947,23.668,16.9958h25.255C1017.85,15.4075,999.261,0,975.117,0c-32.085,0-54.799,23.826-54.799,57.6588C920.318,91.174,943.032,115,975.117,115,999.42,115,1018,99.4337,1024.2,75.7666Z"/><path class="a" d="M846.934,1.9061,891.25,113.094h24.302L871.236,1.9061Z"/><path class="a" d="M796.74,1.9061H742.417V113.094h23.826V72.7486H796.74c25.256,0,40.663-13.3425,40.663-35.4213S821.996,1.9061,796.74,1.9061Zm-1.112,49.3991H766.243V23.3494h29.385c11.755,0,17.949,4.7652,17.949,13.9779S807.383,51.3052,795.628,51.3052Z"/><path class="a" d="M592.631,35.7389c0-20.9668-15.407-33.8328-40.663-33.8328H497.645V113.094h23.826V69.5718h26.525l23.827,43.5222h26.368L571.807,66.2568C585.05,61.166,592.631,50.4459,592.631,35.7389Zm-71.16-12.39h29.385c11.754,0,17.949,4.2887,17.949,12.39s-6.195,12.39-17.949,12.39H521.471Z"/></svg></div>
-    <!-- 2) Paste the official A\ SYMBOL <svg>…</svg> between the tags below. -->
     <div class="slot" id="mark"><svg width="35" height="24" viewBox="0 0 35 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M-0.00143743 24L9.56656 -1.90735e-06H15.0546L24.6226 24H19.2626L17.3106 18.96H7.29456L5.34256 24H-0.00143743ZM9.02256 14.496H15.5826L12.3026 6.064L9.02256 14.496ZM29.0386 24L19.4706 -1.90735e-06H24.7186L34.2866 24H29.0386Z" fill="#141413"></path></svg></div>
   </div>
 </div>
 
 <script>
-/* ============ SETTINGS — tweak these ============ */
+/* ============ SETTINGS (shared by both embeds) ============ */
 const C = {
-  // When to play:
-  //   'scroll' = first scroll/swipe over the frame, OR when the frame starts leaving view (closest to "on scroll")
-  //   'inview' = when the frame is mostly visible
-  //   'auto'   = after `delay` ms on load
-  trigger: 'scroll',
-  delay: 500,              // ms (used by 'auto' and as a small pause for 'inview')
-  duration: 1800,          // ms for the whole move
-  replay: false,           // replay when the frame leaves and comes back
-
-  start: { x: 0.75, y: 0.50, width: 0.30 }, // center x/y as fraction of frame; wordmark width as fraction of frame width
-  end:   { x: 0.50, top: 40, height: 44 },  // end center x (fraction), top offset (px), final logo height (px)
-
-  clipTo: 0.12,            // fraction of the wordmark width that the leading "A" occupies — tune so the clip stops right after it
-  markScale: 1.0,          // A\ symbol height relative to wordmark letter height at the hand-off
+  start: { x: 0.785, y: 0.50, width: 0.13 }, // hero: wordmark center x/y (fraction of hero frame) + width (fraction of frame width)
+  end:   { top: 40, height: 22 },           // final A\ position: px from top of the screen, and height in px (centered horizontally)
+  scrollDistance: 0.45,  // the move finishes after scrolling this fraction of the hero's height
+  smoothing: 0.25,       // 0–1: lower = silkier but trails the scroll a bit; 1 = locked to the scroll
+  clipTo: 0.12,          // where the wordmark trim stops (just after the "A")
+  markScale: 1.0,
 };
 
 /* ============ ENGINE ============ */
+const isPin = new URLSearchParams(location.search).has('pin');
 const stage = document.getElementById('stage');
 const logo = document.getElementById('logo');
 const wm = document.getElementById('wordmark');
 const mk = document.getElementById('mark');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('howard-logo') : null;
 
-function aspectOf(slot, fallback) {
-  const svg = slot.querySelector('svg');
-  if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) {
-    const vb = svg.viewBox.baseVal; return vb.width / vb.height;
-  }
-  const img = slot.querySelector('img');
-  if (img && img.naturalWidth) return img.naturalWidth / img.naturalHeight;
-  return fallback;
-}
+const aspectOf = (slot, fb) => { const v = slot.querySelector('svg')?.viewBox?.baseVal; return v && v.width ? v.width / v.height : fb; };
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const wA = aspectOf(wm, 6.5), mA = aspectOf(mk, 1.4);
 
-let progress = 0;
-function render(p) {
-  progress = p;
-  const fw = stage.clientWidth, fh = stage.clientHeight;
-  const wA = aspectOf(wm, 6.5), mA = aspectOf(mk, 1.4);
-  const e = ease(p);
-
-  const h0 = (C.start.width * fw) / wA, h1 = C.end.height;
-  const h = lerp(h0, h1, e), W = h * wA;
-
-  // the wordmark collapses from the right toward its leading "A"
-  const f = lerp(1, C.clipTo, ease(seg(p, 0.15, 0.75)));
-  const cx = lerp(C.start.x * fw, C.end.x * fw, e);
-  const cy = lerp(C.start.y * fh, C.end.top + h1 / 2, e);
-
-  const swap = ease(seg(p, 0.68, 0.9));
-  const mh = h * C.markScale, mw = mh * mA;
-  // keep the visible logo centered: clipped wordmark width hands off to the A\ width
-  const visW = lerp(W * f, mw, swap);
-  logo.style.left = (cx - visW / 2) + 'px';
-  logo.style.top = (cy - h / 2) + 'px';
-  logo.style.width = W + 'px';
-  logo.style.height = h + 'px';
-
-  wm.style.clipPath = `inset(0 ${(1 - f) * 100}% 0 0)`;
-  wm.style.opacity = 1 - swap;
-
-  mk.style.height = mh + 'px';
-  mk.style.width = mw + 'px';
-  mk.style.left = '0px'; // A\ sits exactly on top of the wordmark's "A" 
-  mk.style.opacity = swap;
-}
-
-let raf = null, playing = false, done = false;
-function play() {
-  if (playing || done) return;
-  playing = true;
-  const t0 = performance.now();
-  const from = progress;
-  const step = now => {
-    const t = clamp((now - t0) / C.duration);
-    render(lerp(from, 1, t));
-    if (t < 1) raf = requestAnimationFrame(step);
-    else { playing = false; done = true; }
+if (isPin) {
+  /* ---------- PINNED FRAME: just the A\ at the final spot, shown on cue ---------- */
+  document.body.classList.add('pin');
+  const place = () => {
+    const mh = C.end.height * C.markScale, mw = mh * mA;
+    logo.style.width = mw + 'px'; logo.style.height = C.end.height + 'px';
+    logo.style.left = (stage.clientWidth / 2 - mw / 2) + 'px';
+    logo.style.top = C.end.top + 'px';
+    mk.style.width = mw + 'px'; mk.style.height = mh + 'px'; mk.style.opacity = 1;
   };
-  raf = requestAnimationFrame(step);
-}
-function reset() { cancelAnimationFrame(raf); playing = false; done = false; render(0); }
-
-// Respect reduced-motion: show the end state
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-render(0);
-window.addEventListener('resize', () => render(progress));
-// re-measure once pasted <img> logos load
-document.querySelectorAll('.slot img').forEach(i => i.addEventListener('load', () => render(progress)));
-
-if (reduce) {
-  render(1); done = true;
-} else if (C.trigger === 'auto') {
-  setTimeout(play, C.delay);
-} else {
-  if (C.trigger === 'scroll') {
-    ['wheel', 'touchmove', 'keydown'].forEach(ev =>
-      window.addEventListener(ev, play, { passive: true, once: true }));
+  place(); window.addEventListener('resize', place);
+  if (channel) {
+    channel.onmessage = ({ data }) => {
+      if (data.type !== 'state') return;
+      document.body.classList.toggle('show', data.show);
+      if (data.show) channel.postMessage({ type: 'ack' });
+    };
+    channel.postMessage({ type: 'hello' }); // ask the hero for its current state
   }
-  // Works inside an embed frame: reports how much of the frame is visible on the page
-  let seenFull = false;
-  const io = new IntersectionObserver(([entry]) => {
-    const r = entry.intersectionRatio;
-    if (r >= 0.97) seenFull = true;
-    if (C.trigger === 'inview' && r >= 0.6) setTimeout(play, C.delay);
-    // frame was fully on screen and is now starting to scroll away → play
-    if (C.trigger === 'scroll' && seenFull && r > 0 && r < 0.97) play();
-    if (C.replay && r === 0) reset();
-  }, { threshold: [0, 0.6, 0.97, 1] });
-  io.observe(document.documentElement);
+} else {
+  /* ---------- HERO FRAME: scroll-linked wordmark → A\ ---------- */
+  let target = 0, shown = 0;  // px the page has scrolled past the hero (target from the browser, shown = smoothed)
+  let baseline = 0;           // tallest visible height seen = "at the top of the page"
+  let pinShowing = false, sentShow = null;
+
+  function render(s) {
+    const fw = stage.clientWidth, fh = stage.clientHeight;
+    const p = reduce ? (s > 0 ? 1 : 0) : clamp(s / (C.scrollDistance * fh));
+    const e = ease(p);
+    const h0 = (C.start.width * fw) / wA, h1 = C.end.height;
+    const h = lerp(h0, h1, e), W = h * wA;
+    const f = lerp(1, C.clipTo, ease(seg(p, 0.15, 0.75)));
+    const swap = ease(seg(p, 0.68, 0.9));
+    const mh = h * C.markScale, mw = mh * mA;
+    const visW = lerp(W * f, mw, swap);
+
+    // positions in SCREEN space, then shifted by s so they're placed inside the (scrolling) frame
+    const cx = lerp(C.start.x * fw, 0.5 * fw, e);
+    const cyScreen = lerp(C.start.y * fh - s, C.end.top + h1 / 2, e);
+    const cy = cyScreen + s;
+
+    logo.style.left = (cx - visW / 2) + 'px';
+    logo.style.top = (cy - h / 2) + 'px';
+    logo.style.width = W + 'px';
+    logo.style.height = h + 'px';
+    wm.style.clipPath = `inset(0 ${(1 - f) * 100}% 0 0)`;
+    wm.style.opacity = 1 - swap;
+    mk.style.height = mh + 'px';
+    mk.style.width = mw + 'px';
+    mk.style.opacity = swap;
+
+    // hand-off to the pinned frame
+    const arrived = p >= 1;
+    if (arrived !== sentShow && channel) { channel.postMessage({ type: 'state', show: arrived }); sentShow = arrived; }
+    if (!arrived) pinShowing = false;
+    logo.style.visibility = (arrived && pinShowing) ? 'hidden' : 'visible'; // fallback: if the pin never answers, keep ours
+  }
+
+  if (channel) channel.onmessage = ({ data }) => {
+    if (data.type === 'ack') { pinShowing = true; render(shown); }
+    if (data.type === 'hello') { sentShow = null; render(shown); }
+  };
+
+  // How far has the page scrolled? Measured from how much of this frame is still on screen.
+  const thresholds = Array.from({ length: 201 }, (_, i) => i / 200);
+  new IntersectionObserver(([en]) => {
+    const vis = en.isIntersecting ? en.intersectionRect.height : 0;
+    baseline = Math.max(baseline, vis);
+    target = Math.max(0, baseline - vis);
+    // off-screen frames get paused by the browser, so jump straight to the end state and cue the pin now
+    if (!en.isIntersecting) { shown = target; render(shown); }
+  }, { threshold: thresholds }).observe(document.documentElement);
+
+  let raf;
+  const tick = () => {
+    const k = reduce ? 1 : C.smoothing;
+    shown = Math.abs(target - shown) < 0.3 ? target : lerp(shown, target, k);
+    render(shown);
+    raf = requestAnimationFrame(tick);
+  };
+  render(0); tick();
+  window.addEventListener('resize', () => { baseline = 0; });
 }
 </script>
 </body>
