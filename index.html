@@ -35,7 +35,8 @@
 <script>
 /* ============ SETTINGS (shared by both embeds) ============ */
 const C = {
-  start: { x: 0.785, y: 0.50, width: 0.13 }, // hero: wordmark center x/y (fraction of hero frame) + width (fraction of frame width)
+  start: { x: 0.785, y: 0.50, width: 0.17 }, // hero: wordmark center x/y (fraction of hero frame) + width (fraction of frame width)
+  mobile: { below: 768, x: 0.5, top: 150, width: 0.55 }, // screens narrower than `below` px: centered, wordmark top 150px down, 55% of screen width
   end:   { top: 40, height: 22 },           // final A\ position: px from top of the screen, and height in px (centered horizontally)
   scrollDistance: 0.45,  // the move finishes after scrolling this fraction of the hero's height
   smoothing: 0.25,       // 0–1: lower = silkier but trails the scroll a bit; 1 = locked to the scroll
@@ -88,7 +89,9 @@ if (isPin) {
     const fw = stage.clientWidth, fh = stage.clientHeight;
     const p = reduce ? (s > 0 ? 1 : 0) : clamp(s / (C.scrollDistance * fh));
     const e = ease(p);
-    const h0 = (C.start.width * fw) / wA, h1 = C.end.height;
+    const M = fw < C.mobile.below;
+    const S = M ? C.mobile : C.start;
+    const h0 = (S.width * fw) / wA, h1 = C.end.height;
     const h = lerp(h0, h1, e), W = h * wA;
     const f = lerp(1, C.clipTo, ease(seg(p, 0.15, 0.75)));
     const swap = ease(seg(p, 0.68, 0.9));
@@ -96,8 +99,9 @@ if (isPin) {
     const visW = lerp(W * f, mw, swap);
 
     // positions in SCREEN space, then shifted by s so they're placed inside the (scrolling) frame
-    const cx = lerp(C.start.x * fw, 0.5 * fw, e);
-    const cyScreen = lerp(C.start.y * fh - s, C.end.top + h1 / 2, e);
+    const cx = lerp(S.x * fw, 0.5 * fw, e);
+    const startCy = M ? C.mobile.top + h0 / 2 : C.start.y * fh;
+    const cyScreen = lerp(startCy - s, C.end.top + h1 / 2, e);
     const cy = cyScreen + s;
 
     logo.style.left = (cx - visW / 2) + 'px';
